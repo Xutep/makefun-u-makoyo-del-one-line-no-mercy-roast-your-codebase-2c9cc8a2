@@ -13,11 +13,15 @@ ROAST = (
     "falls over, which is more job security than its author ever had."
 )
 
+# Bounty cap for a one-line entry (see RULES.txt); kept as a named
+# constant so the bound is checked in one place.
+MAX_LINE_LEN = 180
+
 
 def main() -> None:
     line = ROAST.strip()
     assert "\n" not in line, "roast must be a single line"
-    assert 1 <= len(line) <= 180, "roast must be 1-180 characters"
+    assert 1 <= len(line) <= MAX_LINE_LEN, "roast must be 1-180 characters"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
